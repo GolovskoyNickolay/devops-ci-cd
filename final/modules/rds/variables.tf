@@ -115,3 +115,10 @@ variable "parameter_group_family_rds" {
 #   type        = string
 #   sensitive   = true
 # }
+
+
+variable "rds_allowed_cidr_blocks" {
+  description = "CIDR blocks allowed to connect to PostgreSQL. Use VPC CIDR, not 0.0.0.0/0."
+  type        = list(string)
+  default     = ["10.0.0.0/16"]
+}

@@ -1,5 +1,11 @@
 # final/modules/argo_cd/charts/values.yaml
 
+repositories:
+  - name: devops-ci-cd-repo
+    url: https://github.com/GolovskoyNickolay/devops-ci-cd.git
+    username: ""
+    password: ""
+
 applications:
   - name: django-app
     namespace: argocd

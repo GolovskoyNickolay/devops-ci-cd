@@ -143,8 +143,9 @@ module "rds" {
   password                   = var.rds_password
   subnet_private_ids         = module.vpc.private_subnets
   subnet_public_ids          = module.vpc.public_subnets
-  publicly_accessible        = true
+  publicly_accessible        = false
   vpc_id                     = module.vpc.vpc_id
+  rds_allowed_cidr_blocks    = ["10.0.0.0/16"]
   multi_az                   = true
   backup_retention_period    = 7
   parameters = {

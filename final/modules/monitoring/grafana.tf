@@ -8,16 +8,27 @@ resource "helm_release" "grafana" {
   create_namespace = true
   version          = "8.0.0"
 
-  set = [  
-  {
-    name  = "service.type"
-    value = "LoadBalancer"
-  },
-  {
-    name  = "service.port"
-    value = "3000"
-  }
-  ]
+  values = [yamlencode({
+    service = {
+      type = "LoadBalancer"
+      port = 3000
+    }
+
+    datasources = {
+      "datasources.yaml" = {
+        apiVersion = 1
+        datasources = [
+          {
+            name      = "Prometheus"
+            type      = "prometheus"
+            access    = "proxy"
+            url       = "http://prometheus-server.monitoring.svc.cluster.local"
+            isDefault = true
+          }
+        ]
+      }
+    }
+  })]
 
   set_sensitive = [
     {

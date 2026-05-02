@@ -61,7 +61,7 @@ spec:
           withCredentials([usernamePassword(credentialsId: 'github-token', usernameVariable: 'GIT_USERNAME', passwordVariable: 'GIT_PAT')]) {
             sh '''
               git clone "https://$GIT_USERNAME:$GIT_PAT@github.com/GolovskoyNickolay/devops-ci-cd.git"              
-              cd my-microservice-project
+              cd devops-ci-cd
               git checkout final
 
               cd final/charts
